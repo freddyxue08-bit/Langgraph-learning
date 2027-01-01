@@ -15,7 +15,7 @@ _ = load_dotenv()
 llm = ChatOpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
     base_url=os.getenv("GEMINI_BASE_URL"),
-    model="qwen3.8-flash",
+    model="gemini-3.8-flash",
 )
 
 
@@ -58,3 +58,18 @@ tool_agent = create_agent(
     checkpointer=InMemorySaver(),
     system_prompt="You are a helpful assistant",
 )
+
+if __name__ == "__main__":
+    config = {"configurable": {"thread_id": str(uuid.uuid4())}}
+
+    # add_numbers needs approval, so the agent pauses here
+    result = tool_agent.invoke(
+        {"messages": [{"role": "user", "content": "what is 12 + 30"}]}, config
+    )
+    print("PAUSED:", result["__interrupt__"][0].value["action_requests"])
+
+    # approve it, and the agent continues from where it stopped
+    result = tool_agent.invoke(
+        Command(resume={"decisions": [{"type": "approve"}]}), config
+    )
+    print("ANSWER:", result["messages"][-1].content)

@@ -30,8 +30,8 @@ g.add_node("tool_node", ToolNode(tools))
 
 # the arrows: your turn
 g.add_edge(START, "assistant")
-g.add_conditional_edges("assistant", should_continue, {"continue": "tool", "end": END})
-g.add_edge("tool", "assistant")
+g.add_conditional_edges("assistant", should_continue, {"continue": "tool_node", "end": END})
+g.add_edge("tool_node", "assistant")
 
 graph = g.compile()
 
