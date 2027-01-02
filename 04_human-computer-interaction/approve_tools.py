@@ -1,7 +1,7 @@
 import os
 import uuid
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.agents import create_agent
 from langchain.agents.middleware import HumanInTheLoopMiddleware
 from langchain.tools import tool
@@ -12,9 +12,8 @@ from langgraph.types import Command
 _ = load_dotenv()
 
 
-llm = ChatOpenAI(
+llm = ChatGoogleGenerativeAI(
     api_key=os.getenv("GEMINI_API_KEY"),
-    base_url=os.getenv("GEMINI_BASE_URL"),
     model="gemini-3.8-flash",
 )
 
@@ -72,4 +71,4 @@ if __name__ == "__main__":
     result = tool_agent.invoke(
         Command(resume={"decisions": [{"type": "approve"}]}), config
     )
-    print("ANSWER:", result["messages"][-1].content)
+    print("ANSWER:", result["messages"][-1].text)

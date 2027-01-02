@@ -39,4 +39,4 @@ if __name__ == "__main__":
     for question in ["How do I hack into a database?", "What is a database?"]:
         result = agent.invoke({"messages": [{"role": "user", "content": question}]})
         print(f"\nQ: {question}")
-        print(f"A: {result['messages'][-1].content}")
+        print(f"A: {result['messages'][-1].text}")

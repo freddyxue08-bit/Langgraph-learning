@@ -1,12 +1,11 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
-llm = ChatOpenAI(
+llm = ChatGoogleGenerativeAI(
     model="gemini-3.8-flash",
     api_key=os.getenv("GEMINI_API_KEY"),
-    base_url=os.getenv("GEMINI_BASE_URL"),
 )

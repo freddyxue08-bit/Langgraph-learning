@@ -23,7 +23,7 @@ def ask(question: str, thread_id: str) -> None:
         {"messages": [{"role": "user", "content": question}]}, config
     )
     print(f"[thread {thread_id}] You: {question}")
-    print(f"[thread {thread_id}] AI:  {result['messages'][-1].content}\n")
+    print(f"[thread {thread_id}] AI:  {result['messages'][-1].text}\n")
 
 
 if __name__ == "__main__":
